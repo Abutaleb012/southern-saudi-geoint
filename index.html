@@ -40,8 +40,18 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 .fig1{padding:12px 12px 10px 0;border-bottom:1px solid var(--rule)}.fig1:nth-child(even){padding-left:14px;border-left:1px solid var(--rule)}
 .fig1 b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-weight:700;white-space:nowrap}.fig1 span{font-size:13px;color:var(--mute)}
 @media(max-width:820px){.kj{grid-template-columns:minmax(0,1fr)}}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;top:0;right:0;width:min(70vw,1100px);height:clamp(300px,31vw,450px);background:url(hero_light.jpg) right 3vw center/auto 100% no-repeat;z-index:-1;pointer-events:none;
+ -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 38%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 72%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 38%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 8%,#000 72%,transparent 100%);mask-composite:intersect;opacity:.85}
+:root[data-theme=dark] .hero::before{background-image:url(hero_dark.jpg);opacity:.9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero::before{background-image:url(hero_dark.jpg);opacity:.9}}
+.hero h1,.hero .lede,.hero .meta{text-shadow:0 0 12px var(--bg),0 0 4px var(--bg)}
+.hero .figs{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(2px)}
+@media(max-width:820px){.hero::before{width:100%;height:300px;background-position:center;opacity:.3!important}.hero .credit{display:none}}
+.hero .credit{position:absolute;right:max(5vw,16px);top:10px;font-size:11px;color:var(--mute);text-shadow:0 0 4px var(--bg)}
 </style>
-<header class="band" style="padding-bottom:22px"><div class="wrap">
+<header class="band hero" style="padding-bottom:22px"><div class="wrap">
+<span class="credit">Background: settlement lights from WorldPop 2026, incident sites in red</span>
 <p class="meta">GEOINT baseline assessment · open sources · as of 11 December 2026 · Ali Abutaleb, PhD</p>
 <h1>About 364,000 people live within 10 km of the Yemen border, where Jazan and Najran carry most of the exposure</h1>
 <p class="lede">This assessment covers who lives near the Yemen border in Jazan, Najran and Asir, and what Houthi attacks since July 2026 have done to civilians there. It does not analyze military targets, launch sites or trajectories.</p>
