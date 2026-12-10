@@ -6,7 +6,9 @@ import numpy as np, cv2, rasterio
 from rasterio.warp import reproject, Resampling
 from rasterio.transform import from_bounds
 
-W0, E0, S0, N0 = 36.0, 46.2, 14.5, 22.65   # tall frame so it covers the whole header
+import sys
+AR = 'ar' in sys.argv[1:]          # Arabic page: text sits on the right, so put the region on the left
+W0, E0, S0, N0 = (40.6, 50.8, 14.5, 22.65) if AR else (36.0, 46.2, 14.5, 22.65)   # tall frame so it covers the whole header
 PX = 230                                   # px per degree of longitude
 W = int((E0 - W0) * PX)
 H = int((N0 - S0) * PX / np.cos(np.radians(18.2)))
@@ -67,7 +69,7 @@ def compose(bg, light, light_gain, halo_gain, inc, lines, grid, out):
     l = np.clip(core * light_gain + halo * halo_gain, 0, 1)[..., None]
     img = img * (1 - l) + np.array(light, np.float32) * l
     gm = np.zeros((H, W), np.uint8)
-    for lon in range(36, 47):
+    for lon in range(int(np.ceil(W0)), int(E0) + 1):
         x = int(xy(lon, 0)[0]); cv2.line(gm, (x, 0), (x, H), 255, 1, cv2.LINE_AA)
     for lat in range(15, 23):
         y = int(xy(0, lat)[1]); cv2.line(gm, (0, y), (W, y), 255, 1, cv2.LINE_AA)
@@ -81,7 +83,7 @@ def compose(bg, light, light_gain, halo_gain, inc, lines, grid, out):
     cv2.imwrite(out, cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 82])
 
 compose(bg=(17, 20, 23), light=(255, 196, 120), light_gain=1.05, halo_gain=0.75, inc=(255, 90, 50),
-        lines=((120, 135, 150), 0.55, (200, 210, 220), 0.6), grid=(60, 72, 85), out='./hero_dark.jpg')
+        lines=((120, 135, 150), 0.55, (200, 210, 220), 0.6), grid=(60, 72, 85), out='./hero_' + ('ar_' if AR else '') + 'dark.jpg')
 compose(bg=(255, 255, 255), light=(38, 70, 110), light_gain=1.0, halo_gain=0.45, inc=(214, 70, 38),
-        lines=((150, 145, 135), 0.8, (60, 66, 74), 0.7), grid=(222, 226, 230), out='./hero_light.jpg')
+        lines=((150, 145, 135), 0.8, (60, 66, 74), 0.7), grid=(222, 226, 230), out='./hero_' + ('ar_' if AR else '') + 'light.jpg')
 print(W, H, len(sites))
