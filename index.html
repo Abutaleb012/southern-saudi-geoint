@@ -12,7 +12,7 @@
 /* VOICE: analytic product, clinical, judgments first with confidence stated.
    IDEA: a printed GEOINT assessment plate with key judgments, map, annexes.
    PICTURE: the map, large: density, border bands, incident sites, per-capita fills.
-   COLOUR and TYPE: white ground, near-black ink, YlGnBu density, vermilion incidents, slate border bands; Hanken Grotesk.
+   COLOR and TYPE: white ground, near-black ink, YlGnBu density, vermilion incidents, slate border bands; Hanken Grotesk.
    LAYOUT: title and judgments, figures, map with side panel, products status, exposure, trends, register, gaps, method. */
 :root{color-scheme:light;--bg:#fff;--ink:#15181c;--mute:#5d646d;--rule:#dde1e5;--panel:#f5f6f7;--sea:#dbe6ec;--acc:#e4572e;--acc2:#a8321a;--band:#5a6b7d;--ok:#2c7fb8;--warn:#c98a00}
 :root[data-theme=dark]{color-scheme:dark;--bg:#111417;--ink:#eceef0;--mute:#9aa3ad;--rule:#2b3137;--panel:#1a1f24;--sea:#0d1820;--acc:#ff7a52;--acc2:#ffb39b;--band:#9fb0c2;--ok:#6fb3e0;--warn:#e6b546}
@@ -44,7 +44,7 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 <header class="band" style="padding-bottom:22px"><div class="wrap">
 <p class="meta">GEOINT baseline assessment · open sources · as of 11 December 2026 · Ali Abutaleb, PhD</p>
 <h1>About 364,000 people live within 10 km of the Yemen border, where Jazan and Najran carry most of the exposure</h1>
-<p class="lede">Civilian exposure and reported civilian impact in Jazan, Najran and Asir regions after the Houthis resumed attacks on Saudi Arabia in July 2026. Civilian impact only: no military targets, launch sites or trajectories are analyzed.</p>
+<p class="lede">This assessment covers who lives near the Yemen border in Jazan, Najran and Asir, and what Houthi attacks since July 2026 have done to civilians there. It does not analyze military targets, launch sites or trajectories.</p>
 <div class="kj">
 <div><h2 style="font-size:18px;margin-bottom:8px">Key judgments</h2><ol id="kj"></ol></div>
 <div class="figs" id="figs"></div>
@@ -115,8 +115,8 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 <div class="ticks"><span>&gt;0</span><span>10</span><span>50</span><span>250</span><span>1,000</span><span>2,500+</span></div>
 <div style="font-size:11px;color:var(--mute);margin-top:2px">Blank land: no modeled residents.</div>
 </div>
-<div style="padding-bottom:6px"><div class="row"><span class="sw" style="background:color-mix(in srgb,var(--band) 35%,transparent);border:1px dashed var(--band)"></span><span>0–10 km from border</span></div>
-<div class="row"><span class="sw" style="background:color-mix(in srgb,var(--band) 14%,transparent);border:1px dashed var(--band)"></span><span>10–25 km from border</span></div>
+<div style="padding-bottom:6px"><div class="row"><span class="sw" style="background:color-mix(in srgb,var(--band) 35%,transparent);border:1px dashed var(--band)"></span><span>0-10 km from border</span></div>
+<div class="row"><span class="sw" style="background:color-mix(in srgb,var(--band) 14%,transparent);border:1px dashed var(--band)"></span><span>10-25 km from border</span></div>
 </div>
 <div id="symLeg"></div>
 <div id="fillLeg" style="margin-top:8px"></div>
@@ -137,7 +137,7 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 <label><input type="radio" name="fill" value="inj"> Reported injuries per 100,000</label>
 <h3>Quick date ranges</h3>
 <div class="seg" role="group" aria-label="Incident period">
-<button data-p="all" aria-pressed="true">All</button><button data-p="as" aria-pressed="false">Jul–Sep</button><button data-p="oc" aria-pressed="false">Oct</button><button data-p="nd" aria-pressed="false">Nov–Dec</button>
+<button data-p="all" aria-pressed="true">All</button><button data-p="as" aria-pressed="false">Jul-Sep</button><button data-p="oc" aria-pressed="false">Oct</button><button data-p="nd" aria-pressed="false">Nov-Dec</button>
 </div>
 <div id="cNote" style="font-size:12px;color:var(--mute)"></div>
 </div>
@@ -166,9 +166,9 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
 <section class="band" style="background:var(--panel)"><div class="wrap">
 <h2>Exposure: Jazan has 257,000 residents inside 10 km of the border; Asir's population sits almost entirely beyond 50 km</h2>
 <div class="two">
-<div><div class="key"><span><i style="background:#253494"></i>0–10 km</span><span><i style="background:#2c7fb8"></i>10–25 km</span><span><i style="background:#7fcdbb"></i>25–50 km</span><span><i style="background:#d9dde1"></i>50 km+</span></div><div class="bars" id="exBars"></div>
-<p class="note">Share of each region's modeled 2026 residents by distance from the Saudi–Yemen border (Natural Earth 1:10m line). Crisis24 has observed that cross-border mortar and rocket casualties historically concentrate within about 10 km of the border.</p></div>
-<div class="scroll"><table class="t" id="exT"><thead><tr><th>Region</th><th class="n">0–10 km</th><th class="n">10–25 km</th><th class="n">25–50 km</th><th class="n">50 km+</th></tr></thead><tbody></tbody></table>
+<div><div class="key"><span><i style="background:#253494"></i>0-10 km</span><span><i style="background:#2c7fb8"></i>10-25 km</span><span><i style="background:#7fcdbb"></i>25-50 km</span><span><i style="background:#d9dde1"></i>50 km+</span></div><div class="bars" id="exBars"></div>
+<p class="note">Share of each region's modeled 2026 residents by distance from the Saudi-Yemen border (Natural Earth 1:10m line). Crisis24 reports that casualties from cross-border mortar and rocket fire have historically fallen mostly within about 10 km of the border.</p></div>
+<div class="scroll"><table class="t" id="exT"><thead><tr><th>Region</th><th class="n">0-10 km</th><th class="n">10-25 km</th><th class="n">25-50 km</th><th class="n">50 km+</th></tr></thead><tbody></tbody></table>
 <p class="note">Residents, rounded to the nearest 100. Pixel-center sums; totals differ from the fractional-coverage regional figures by under 300 people per region.</p></div>
 </div>
 </div></section>
@@ -176,7 +176,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
 <section class="band"><div class="wrap">
 <h2>Impact by region, normalized for population</h2>
 <div class="scroll"><table class="t stack" id="regT"><thead><tr><th>Region</th><th class="n">Residents 2026</th><th class="n">Per km²</th><th class="n">Air/drone</th><th class="n">Shelling/ missile</th><th class="n">Remote strikes</th><th class="n">per million</th><th class="n">Inter&shy;ceptions</th><th>ACLED weeks covered</th><th class="n">Register incidents</th><th class="n">Deaths</th><th class="n">Injuries</th><th class="n">per 100,000</th></tr></thead><tbody></tbody></table></div>
-<p class="note">ACLED remote strikes = air/drone strikes plus shelling/artillery/missile attacks (Explosions/Remote violence). Armed clashes (1 each in Jazan and Asir) and Najran's 3 "change to group/activity" records are excluded; interceptions are ACLED "disrupted weapons use". Weekly records run from 28 Feb to the week of 28 Nov 2026 (data current to 4 Dec); the first recorded week differs by region, and weeks without records are not verified zeros. These counts match the Wherobots regional summary exactly. ACLED deaths are not shown here because they include non-civilians (see judgment 5). Register columns count single-region rows only; the 8 September wave (73 injuries) and the 5 October airport attacks (3) span several regions and are excluded from the split. Asir includes the 14 September row, whose 13 injuries also cover Taif.</p>
+<p class="note">ACLED remote strikes = air/drone strikes plus shelling/artillery/missile attacks (Explosions/Remote violence). Armed clashes (1 each in Jazan and Asir) and Najran's 3 "change to group/activity" records are excluded; interceptions are ACLED "disrupted weapons use". Weekly records run from 28 Feb to the week of 28 Nov 2026 (data current to 4 Dec); the first recorded week differs by region, and weeks without records are not verified zeros. These counts agree with the Wherobots regional summary. ACLED deaths are not shown here because they include non-civilians (see judgment 5). Register columns count single-region rows only; the 8 September wave (73 injuries) and the 5 October airport attacks (3) span several regions and are excluded from the split. Asir includes the 14 September row, whose 13 injuries also cover Taif.</p>
 </div></section>
 
 <section class="band" style="background:var(--panel)"><div class="wrap">
@@ -193,7 +193,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
 <section class="band" style="background:var(--panel)"><div class="wrap">
 <h2>Collection gaps that limit confidence</h2>
 <div class="gaps">
-<div><h3>Point locations</h3><p>Only Al-Tuwal (12 Sep) still has no point. Multi-city events are drawn at each city or airport they name, at approximate city level, so they are not impact points. The four Jazan refinery incidents sit at the Aramco refinery inside JCPDI. Geocode impact sites against Overture places in Wherobots before any hotspot analysis.</p><p>Houthi claims that Saudi Arabia did not confirm (Najran Airport 4 and 20 Aug, Aramco Najran 14 and 20 Aug, Jazan refinery 13 Aug and 28 Nov, Al-Shuqaiq and Jazan power stations 28 Nov) are shown dashed and are not counted as incidents. Claimed strikes on radar sites in Abha and Khamis Mushait (28 Nov) are military and outside this scope, as are alerts and interceptions with no reported impact. Claimed strikes on the Sharurah military base (12 to 13 Sep) are outside this civilian-only scope.</p></div>
+<div><h3>Point locations</h3><p>Only Al-Tuwal (12 Sep) still has no point. Multi-city events are drawn at each city or airport they name, at approximate city level, so they are not impact points. The four Jazan refinery incidents sit at the Aramco refinery inside JCPDI. Impact sites should be geocoded against Overture places in Wherobots before any hotspot analysis.</p><p>Houthi claims that Saudi Arabia did not confirm (Najran Airport 4 and 20 Aug, Aramco Najran 14 and 20 Aug, Jazan refinery 13 Aug and 28 Nov, Al-Shuqaiq and Jazan power stations 28 Nov) are shown dashed and are not counted as incidents. Claimed strikes on military sites (radar sites in Abha and Khamis Mushait on 28 Nov, the Sharurah base on 12 to 13 Sep) fall outside this civilian-only scope, as do alerts and interceptions with no reported impact.</p></div>
 <div><h3>Independent casualty counts</h3><p>All civilian figures are official. ACLED event-level rows for 2026 would allow an independent check, but they were not available for this assessment.</p></div>
 <div><h3>Damage and preparedness</h3><p>No imagery-based damage assessment, environmental attribution or preparedness data were collected. Sentinel-2 change detection over the Jazan refinery and its tank farms (25 Jul, 9 Aug, 7 to 8 Sep, 26 Nov), Farasan (5 and 6 Dec) and the Abha airport area (6 Oct) is the next step; Copernicus imagery already showed smoke at the refinery on 26 July.</p></div>
 </div>
@@ -201,8 +201,8 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
 
 <style>.meth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;font-size:15px}.meth h3{font-size:15px;margin:0 0 6px}.meth p{margin:0;color:var(--mute)}@media(max-width:820px){.meth{grid-template-columns:minmax(0,1fr)}}</style>
 <footer class="band" style="border-top:1px solid var(--ink)"><div class="wrap meth">
-<div><h3>Population and exposure</h3><p>WorldPop R2025A v1 constrained 100 m counts for 2026 (a model projection, not a census, CC BY), clipped to the three regions (4,179,305), aggregated to ~330 m for display. Distance bands measured from the Natural Earth 1:10m Saudi–Yemen boundary in UTM 38N; that line is generalized, so treat band edges as ±1 km.</p></div>
-<div><h3>Boundaries and basemap</h3><p>Region polygons: Overture Maps / OpenStreetMap reference boundaries (ODbL-1.0), not official Saudi boundaries. Coast and country outlines: Natural Earth. Projection for display: Web Mercator; areas are not to scale at this extent.</p></div>
+<div><h3>Population and exposure</h3><p>WorldPop R2025A v1 constrained 100 m counts for 2026 (a model projection, not a census, CC BY), clipped to the three regions (4,179,305), aggregated to ~330 m for display. Distance bands measured from the Natural Earth 1:10m Saudi-Yemen boundary in UTM 38N; that line is generalized, so treat band edges as ±1 km.</p></div>
+<div><h3>Boundaries and basemap</h3><p>Region polygons: Overture Maps / OpenStreetMap reference boundaries (ODbL-1.0), not official Saudi boundaries. Coast and country outlines: Natural Earth. The map uses Web Mercator, so areas are not to scale at this extent.</p></div>
 <div><h3>Incidents and conflict data</h3><p>Register v0.6: SPA, Civil Defense, coalition, Energy Ministry and GACA statements, cross-referenced with Reuters, AP, AFP, Anadolu, Al Jazeera and the CTP-ISW Iran Update. ACLED counts are region totals for 2026 (weeks of 28 Feb to 28 Nov, data current to 4 Dec), derived from ACLED aggregated data. Source: Armed Conflict Location &amp; Event Data (ACLED), <a href="https://acleddata.com">acleddata.com</a>. Population: WorldPop (CC BY 4.0). Boundaries: Overture Maps / OpenStreetMap (ODbL). Outlines: Natural Earth.</p></div>
 </div></footer>
 
@@ -233,12 +233,12 @@ $('figs').innerHTML=[[r100(near10),'residents within 10 km of the border'],[r100
 
 const ptsN=D.inc.filter(e=>e.lat!=null||e.mp).length,noPt=D.inc.length-ptsN;
 const KJ=[
-[`<b>Exposure is a border problem in Jazan and Najran, not in Asir.</b> ${EX['SA-09']['0-10km_pct']}% of Jazan's residents and ${EX['SA-10']['0-10km_pct']}% of Najran's live within 10 km of the border, against ${EX['SA-14']['0-10km_pct']}% in Asir. Najran city's population sits mostly 10 to 25 km out (${EX['SA-10']['10-25km_pct']}% of the region).`,'High'],
-[`<b>Jazan has the most incidents, and most of them hit energy, port and power infrastructure.</b> ${rate['SA-09'].r.n} Jazan incidents include four on the Aramco refinery and its crude tank farms in JCPDI (25 Jul, 9 Aug, 7 to 8 Sep, 26 Nov), Jazan port, Al-Shuqaiq and two on Farasan Island. The refinery strikes caused the region's one reported death; Al-Tuwal is its only residential incident.`,'Moderate'],
-[`<b>Asir carries most of the reported casualties.</b> Asir's ${rate['SA-14'].r.n} incidents account for ${rate['SA-14'].r.k} deaths and ${rate['SA-14'].r.i} injuries in Abha, Khamis Mushait and Ahad Rafidah, from longer-range attacks on cities, the airport and fuel sites, although only ${EX['SA-14']['0-10km_pct']}% of its people live near the border.`,'Moderate'],
-[`<b>Per resident, Najran is the most affected region.</b> ACLED records ${rate['SA-10'].acled.toFixed(1)} remote strikes per million residents in Najran, against ${rate['SA-09'].acled.toFixed(1)} in Jazan and ${rate['SA-14'].acled.toFixed(1)} in Asir, and Najran has the highest reported injuries per 100,000 (${rate['SA-10'].inj.toFixed(1)}). Confirmed attacks hit Najran city on 6 Aug (11 injured), 2 Oct (a school) and 18 Oct (6 injured), Najran airport on 5 Oct, and the city again in the 8 Sep wave; the Houthis also claimed drone strikes on Najran Airport and Aramco Najran in August that Saudi Arabia did not confirm.`,'Moderate'],
-[`<b>Casualty and damage figures are official and incomplete.</b> Most incidents rely on Saudi statements, as relayed by news outlets and by Civil Defense and coalition posts on X; the series begins with the 13 July missile and drone attack on Abha airport, which Saudi air defences "dealt with" and which cancelled flights; the 25 July refinery strike is known only from Reuters, AFP-verified video and satellite imagery. ACLED fatality counts include non-civilians and are not used here.`,'High'],
-[`<b>Hotspot, damage, environmental and preparedness products cannot yet be produced to standard.</b> Only ${ptsN} of ${D.inc.length} incidents have usable points, and no imagery analysis or preparedness data were collected.`,'High']];
+[`<b>Border exposure is concentrated in Jazan and Najran.</b> ${EX['SA-09']['0-10km_pct']}% of Jazan's residents and ${EX['SA-10']['0-10km_pct']}% of Najran's live within 10 km of the border, compared with ${EX['SA-14']['0-10km_pct']}% in Asir. Most of Najran's people live 10 to 25 km from the border (${EX['SA-10']['10-25km_pct']}% of the region), largely in Najran city.`,'High'],
+[`<b>Jazan has the most incidents, mostly at energy, port and power sites.</b> Of its ${rate['SA-09'].r.n} incidents, four hit the Aramco refinery and its crude tank farms in JCPDI (25 Jul, 9 Aug, 7 to 8 Sep, 26 Nov); the others hit Jazan port, Al-Shuqaiq and, twice, Farasan Island. The 26 November refinery strike caused the region's one reported death. Al-Tuwal is Jazan's only residential incident.`,'Moderate'],
+[`<b>Asir has most of the reported casualties.</b> Its ${rate['SA-14'].r.n} incidents killed ${rate['SA-14'].r.k} people and injured ${rate['SA-14'].r.i} in Abha, Khamis Mushait and Ahad Rafidah. These were longer-range attacks on cities, Abha airport and fuel sites; only ${EX['SA-14']['0-10km_pct']}% of Asir's residents live within 10 km of the border.`,'Moderate'],
+[`<b>Per resident, Najran is the most affected region.</b> ACLED records ${rate['SA-10'].acled.toFixed(1)} remote strikes per million residents in Najran, ${rate['SA-09'].acled.toFixed(1)} in Jazan and ${rate['SA-14'].acled.toFixed(1)} in Asir, and Najran also has the highest reported injury rate (${rate['SA-10'].inj.toFixed(1)} per 100,000). Confirmed attacks hit Najran city on 6 Aug (11 injured), 2 Oct (a school) and 18 Oct (6 injured), the city again in the 8 Sep wave, and Najran airport on 5 Oct. In August the Houthis also claimed drone strikes on Najran Airport and Aramco Najran, which Saudi Arabia did not confirm.`,'Moderate'],
+[`<b>Casualty and damage figures are official and incomplete.</b> Most incidents are known from Saudi statements, carried by news outlets or posted on X by Civil Defense and the coalition. The 25 July refinery strike has no Saudi statement at all; it is known from Reuters, AFP-verified video and satellite imagery. The series starts on 13 July, when Saudi air defenses "dealt with" missiles and drones fired at Abha airport and airlines cancelled flights. ACLED fatality counts include non-civilians and are not used here.`,'High'],
+[`<b>Hotspot, damage, environmental and preparedness products are not yet possible.</b> Incident locations are approximate, at city, town or facility level (${ptsN} of ${D.inc.length} incidents are mapped), and no imagery analysis or preparedness data were collected.`,'High']];
 $('kj').innerHTML=KJ.map(([t,c])=>`<li>${t} <span class="conf">${c} confidence</span></li>`).join('');
 
 const PROD=[
