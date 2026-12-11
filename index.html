@@ -31,9 +31,9 @@
    PICTURE: the map, large: density, border bands, incident sites, per-capita fills.
    COLOR and TYPE: white ground, near-black ink, YlGnBu density, vermilion incidents, slate border bands; Hanken Grotesk.
    LAYOUT: title and judgments, figures, map with side panel, products status, exposure, trends, register, gaps, method. */
-:root{color-scheme:light;--bg:#fff;--ink:#15181c;--mute:#5d646d;--rule:#dde1e5;--panel:#f5f6f7;--sea:#dbe6ec;--acc:#e4572e;--acc2:#a8321a;--band:#5a6b7d;--ok:#2c7fb8;--warn:#c98a00}
-:root[data-theme=dark]{color-scheme:dark;--bg:#111417;--ink:#eceef0;--mute:#9aa3ad;--rule:#2b3137;--panel:#1a1f24;--sea:#0d1820;--acc:#ff7a52;--acc2:#ffb39b;--band:#9fb0c2;--ok:#6fb3e0;--warn:#e6b546}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111417;--ink:#eceef0;--mute:#9aa3ad;--rule:#2b3137;--panel:#1a1f24;--sea:#0d1820;--acc:#ff7a52;--acc2:#ffb39b;--band:#9fb0c2;--ok:#6fb3e0;--warn:#e6b546}}
+:root{color-scheme:light;--bg:#fff;--ink:#15181c;--mute:#5d646d;--rule:#dde1e5;--panel:#f5f6f7;--sea:#dbe6ec;--acc:#e4572e;--acc2:#a8321a;--band:#5a6b7d;--ok:#1d6aa8;--okfg:#fff;--warn:#c98a00}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111417;--ink:#eceef0;--mute:#9aa3ad;--rule:#2b3137;--panel:#1a1f24;--sea:#0d1820;--acc:#ff7a52;--acc2:#ffb39b;--band:#9fb0c2;--ok:#6fb3e0;--okfg:#0b1620;--warn:#e6b546}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111417;--ink:#eceef0;--mute:#9aa3ad;--rule:#2b3137;--panel:#1a1f24;--sea:#0d1820;--acc:#ff7a52;--acc2:#ffb39b;--band:#9fb0c2;--ok:#6fb3e0;--okfg:#0b1620;--warn:#e6b546}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
@@ -48,6 +48,7 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 </head>
 <body>
 <a class="skip" href="#regH">Skip to the incident register</a>
+<main id="main">
 
 <style>
 .meta{font-size:14px;color:var(--mute);margin:0 0 14px}
@@ -74,7 +75,7 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 <span class="credit">Background: settlement lights from WorldPop 2026, incident sites in red</span>
 <p class="meta">GEOINT baseline assessment · open sources · updated 11 December 2026, register v0.6 · Ali Abutaleb, PhD · <a href="ar.html" lang="ar" hreflang="ar">العربية</a> · <a href="map.html">Phone map</a></p>
 <h1>About 364,000 people live within 10 km of the Yemen border, where Jazan and Najran carry most of the exposure</h1>
-<p class="lede">This assessment covers who lives near the Yemen border in Jazan, Najran and Asir, and what Houthi attacks since July 2026 have done to civilians there. It does not analyze military targets, launch sites or trajectories.</p>
+<p class="lede">This assessment covers who lives near the Yemen border in Jazan, Najran and Asir, and what Houthi attacks since July 2026 have done to civilians there. It does not analyze military targets, launch sites or trajectories. Population figures are modeled and rounded.</p>
 <a class="phonecta" href="map.html">Open the full-screen phone map</a>
 <div class="kj">
 <div><h2 style="font-size:18px;margin-bottom:8px">Key judgments</h2><ol id="kj"></ol></div>
@@ -133,6 +134,8 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 .sym{background:none;border:0}.sym svg{display:block;overflow:visible;transition:transform .12s}.sym.hl svg{transform:scale(1.5)}
 .sizes{display:inline-flex;align-items:center;gap:3px}.skip{position:absolute;top:8px;inset-inline-start:12px;z-index:3000;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;background:var(--bg);color:var(--ink);border:2px solid var(--acc);border-radius:6px}.skip:focus{width:auto;height:auto;clip-path:none;padding:10px 14px}
 @media print{.hero::before,.phonecta,.skip,.side,.tlw,.leaflet-control-container,#symLeg{display:none!important}.band{break-inside:avoid-page}a{text-decoration:none}body{font-size:11pt}}
+.showall{display:none}
+@media(max-width:820px){#incT:not(.all) tr.more{display:none}.showall{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 18px;border-radius:22px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px/1 inherit;cursor:pointer}}
 .dl{list-style:none;margin:0;padding:0}.dl li{padding:5px 0;border-bottom:1px solid var(--rule)}.dl li:last-child{border-bottom:0}
 .symleg{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;align-items:center;margin-top:8px}.symleg span:nth-child(odd){display:flex;justify-content:center}
 @media(max-width:820px){.mapband{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--rule)}#map{height:55vh;min-height:320px}}
@@ -188,7 +191,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
 .t td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
 .t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .st{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;color:#fff}
-.st.d{background:var(--ok)}.st.p{background:var(--warn);color:#1a1300}.st.n{background:#7a838c}
+.st.d{background:var(--ok);color:var(--okfg)}.st.p{background:var(--warn);color:#1a1300}.st.n{background:#5f6870}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
 <section class="band"><div class="wrap">
@@ -222,6 +225,7 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
 <section class="band"><div class="wrap">
 <h2 id="regH">Civilian incident register, 2026</h2>
 <div class="scroll"><table class="t stack" id="incT"><thead><tr><th>Date</th><th>Region</th><th>Place</th><th class="n">Deaths</th><th class="n">Injuries</th><th>Damage reported</th><th>Location</th><th>Reported by</th></tr></thead><tbody></tbody></table></div>
+<button type="button" class="showall" id="showAll">Show all 22 incidents</button>
 <p class="note">A blank count means not reported, not zero. Every figure comes from Saudi authorities or the coalition; Reuters, AP, AFP, Anadolu and ISW links show the outlet carried the report, not that it verified it. The coalition later gave 3 deaths for Abha airport attacks, against 2 from the civil aviation authority for 6 October.</p>
 </div></section>
 
@@ -256,10 +260,11 @@ table.t{border-collapse:collapse;width:100%;font-size:15px}
 <li><b>v0.4:</b> Jazan review; refinery, Aramco tank farm, Al-Shuqaiq and Farasan incidents added.</li></ul></div>
 </div></div></section>
 
+</main>
 <footer class="band" style="border-top:1px solid var(--ink)"><div class="wrap meth">
 <div><h3>Population and exposure</h3><p>WorldPop R2025A v1 constrained 100 m counts for 2026 (a model projection, not a census, CC BY), clipped to the three regions (4,179,305), aggregated to ~330 m for display. Distance bands measured from the Natural Earth 1:10m Saudi-Yemen boundary in UTM 38N; that line is generalized, so treat band edges as ±1 km.</p></div>
 <div><h3>Boundaries and basemap</h3><p>Region polygons: Overture Maps / OpenStreetMap reference boundaries (ODbL-1.0), not official Saudi boundaries. Coast and country outlines: Natural Earth. The map uses Web Mercator, so areas are not to scale at this extent.</p></div>
-<div><h3>Incidents and conflict data</h3><p>Register v0.6: SPA, Civil Defense, coalition, Energy Ministry and GACA statements, cross-referenced with Reuters, AP, AFP, Anadolu, Al Jazeera and the CTP-ISW Iran Update. ACLED counts are region totals for 2026 (weeks of 28 Feb to 28 Nov, data current to 4 Dec), derived from ACLED aggregated data. Source: Armed Conflict Location &amp; Event Data (ACLED), <a href="https://acleddata.com">acleddata.com</a>. Population: WorldPop (CC BY 4.0). Boundaries: Overture Maps / OpenStreetMap (ODbL). Outlines: Natural Earth.</p></div>
+<div><h3>Incidents and conflict data</h3><p>Register v0.6: SPA, Civil Defense, coalition, Energy Ministry and GACA statements, cross-referenced with Reuters, AP, AFP, Anadolu, Al Jazeera and the CTP-ISW Iran Update. ACLED counts are region totals for 2026 (weeks of 28 Feb to 28 Nov, data current to 4 Dec), derived from ACLED aggregated data. Source: Armed Conflict Location &amp; Event Data (ACLED), <a href="https://acleddata.com">acleddata.com</a>.</p></div>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -417,6 +422,7 @@ $('ilist').addEventListener('mouseout',ev=>{const b=ev.target.closest('button[da
 $('ilist').addEventListener('focusin',ev=>{const b=ev.target.closest('button[data-id]');if(b)hl(b.dataset.id,true)});
 $('ilist').addEventListener('focusout',ev=>{const b=ev.target.closest('button[data-id]');if(b)hl(b.dataset.id,false)});
 L.DomEvent.disableScrollPropagation($('ilw'));
+$('showAll').onclick=e=>{$('incT').classList.add('all');e.target.remove()};
 const hashGo=first=>{const id=decodeURIComponent(location.hash.slice(1));if(!/^(SSG|CLM)26-\d+$/.test(id))return;
  if(!mk[id]&&rng)$('tlReset').click();if(!mk[id])return;if(first)$('map').scrollIntoView({block:'center'});focusEv(id)};
 addEventListener('hashchange',()=>hashGo(false));setTimeout(()=>hashGo(true),400);
@@ -477,7 +483,7 @@ const mm=Math.max(...byM.map(b=>b.k+b.i));
 $('moBars').innerHTML=byM.map(b=>bar(`${b.l} (${b.n})`,[[b.k,'var(--acc2)'],[b.i,'var(--acc)']],mm,`${b.k} / ${b.i}`,'deaths / injuries')).join('');
 
 $('regH').textContent=`Civilian incident register, 2026: ${D.inc.length} incidents, ${totK} deaths, ${totI} injuries`;
-$('incT').tBodies[0].innerHTML=D.inc.slice().sort((a,b)=>a.d<b.d?1:-1).map(e=>`<tr><td style="white-space:nowrap">${esc(e.d)}</td><td>${esc(e.rc.split(';').map(c=>RN[c]||c).join(', '))}</td><td>${esc(e.pl)}<br><span style="color:var(--mute);font-size:13px">${esc(e.det)}</span></td><td class="n">${e.k==null?'':esc(e.k)}</td><td class="n">${e.i==null?'':esc(e.i)}</td><td>${esc(e.dm)}</td><td style="font-size:13px">${esc(e.pr)}</td><td style="white-space:nowrap;font-size:13px">${srcs(e)}</td></tr>`).join('');
+$('incT').tBodies[0].innerHTML=D.inc.slice().sort((a,b)=>a.d<b.d?1:-1).map((e,ix)=>`<tr${ix>=5?' class="more"':''}><td style="white-space:nowrap">${esc(e.d)}</td><td>${esc(e.rc.split(';').map(c=>RN[c]||c).join(', '))}</td><td>${esc(e.pl)}<br><span style="color:var(--mute);font-size:13px">${esc(e.det)}</span></td><td class="n">${e.k==null?'':esc(e.k)}</td><td class="n">${e.i==null?'':esc(e.i)}</td><td>${esc(e.dm)}</td><td style="font-size:13px">${esc(e.pr)}</td><td style="white-space:nowrap;font-size:13px">${srcs(e)}</td></tr>`).join('');
 }
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>

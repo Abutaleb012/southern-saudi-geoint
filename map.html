@@ -24,7 +24,7 @@
 <title>Civilian impact map · Jazan, Najran, Asir 2026</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:light dark;--bg:#f2f2f7;--cell:#fff;--fg:#000;--sec:rgba(60,60,67,.6);--sep:rgba(60,60,67,.18);--fill:rgba(118,118,128,.12);--segon:#fff;--tint:#0062cc;--mat:rgba(249,249,249,.9);--sea:#dbe6ec;--acc:#e4572e;--acc2:#a8321a;--band:#5a6b7d;--green:#34c759}
+:root{color-scheme:light dark;--bg:#f2f2f7;--cell:#fff;--fg:#000;--sec:rgba(60,60,67,.78);--sep:rgba(60,60,67,.18);--fill:rgba(118,118,128,.12);--segon:#fff;--tint:#0062cc;--mat:rgba(249,249,249,.9);--sea:#dbe6ec;--acc:#e4572e;--acc2:#a8321a;--band:#5a6b7d;--green:#34c759}
 @media (prefers-color-scheme:dark){:root{--bg:#000;--cell:#1c1c1e;--fg:#fff;--sec:rgba(235,235,245,.6);--sep:rgba(84,84,88,.55);--fill:rgba(118,118,128,.24);--segon:#636366;--tint:#0a84ff;--mat:rgba(28,28,30,.9);--sea:#0d1820;--acc:#ff7a52;--acc2:#ffb39b;--band:#9fb0c2;--green:#30d158}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--sea);color:var(--fg);
@@ -120,23 +120,24 @@ a{color:var(--tint);text-decoration:none}
 </style>
 </head>
 <body>
-<div id="map" role="region" aria-label="Map"></div>
+<main id="main"><div id="map" role="region" aria-label="Map"></div>
 
-<div class="top">
+<header class="top">
  <div class="ttl glass"><b id="tTitle"></b><span id="tSub"></span></div>
  <button class="ib glass" id="bLang" type="button" aria-label="Language"></button>
  <button class="ib glass" id="bFit" type="button" aria-label="Show whole area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
-</div>
+</header>
 
 <section class="sheet glass" id="sheet" aria-label="Details">
  <div class="head" id="head">
   <div class="grab"><i></i></div>
   <div class="stats" id="stats"></div>
-  <div class="seg" id="tabs" role="tablist"></div>
+  <div class="seg" id="tabs" role="group" aria-label="Sections"></div>
  </div>
  <div class="body" id="body"></div>
 </section>
 
+</main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
@@ -301,7 +302,7 @@ let tab=0,view='tab';
 function renderHead(){
  $('tTitle').textContent=t().title;$('tSub').textContent=t().sub;$('bLang').textContent=t().langBtn;$('bLang').setAttribute('aria-label',t().langLabel);$('bFit').setAttribute('aria-label',t().fit);
  $('stats').innerHTML=[[r100(near10),t().st1],[String(D.inc.length),t().st2],[`${totK} / ${totI}`,t().st3]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
- $('tabs').innerHTML=t().tabs.map((l,i)=>`<button type="button" role="tab" aria-pressed="${view==='tab'&&tab===i}" data-t="${i}">${esc(l)}</button>`).join('');
+ $('tabs').innerHTML=t().tabs.map((l,i)=>`<button type="button" aria-pressed="${view==='tab'&&tab===i}" data-t="${i}">${esc(l)}</button>`).join('');
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=+b.dataset.t;view='tab';selId=null;hl(null);render();if(det===0)snapTo(1)});
 const casTxt=e=>e.k==null&&e.i==null?t().nrcas:(e.k||e.i)?t().killed(e.k,e.i):t().nocas;
