@@ -8,20 +8,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="GEOINT Map">
-<meta name="description" content="Phone map of civilian exposure and reported civilian impact in Jazan, Najran and Asir, 2026. By Ali Abutaleb, PhD.">
+<meta name="apple-mobile-web-app-title" content="Attacks Tracker">
+<meta name="description" content="Southern Saudi Attacks Tracker. Houthi missile and drone attacks on Jazan, Najran and Asir in 2026: an interactive map, a timeline and a sourced register of 22 incidents. About 364,000 people live within 10 km of the Yemen border. By Ali Abutaleb, PhD.">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="canonical" href="https://abutaleb012.github.io/southern-saudi-geoint/map.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ali Abutaleb, PhD · GEOINT">
-<meta property="og:title" content="Civilian impact map: Jazan, Najran and Asir, 2026">
-<meta property="og:description" content="Phone map of the Saudi-Yemen border: who lives near it and the 22 civilian-impact incidents reported since July 2026. English and Arabic.">
+<meta property="og:title" content="Southern Saudi Attacks Tracker: Houthi missile and drone attacks on Jazan, Najran and Asir, 2026">
+<meta property="og:description" content="Houthi missile and drone attacks on Jazan, Najran and Asir in 2026: an interactive map, a timeline and a sourced register of 22 incidents. About 364,000 people live within 10 km of the Yemen border. English and Arabic.">
 <meta property="og:url" content="https://abutaleb012.github.io/southern-saudi-geoint/map.html">
 <meta property="og:image" content="https://abutaleb012.github.io/southern-saudi-geoint/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<title>Civilian impact map · Jazan, Najran, Asir 2026</title>
+<title>Southern Saudi Attacks Tracker · Jazan, Najran, Asir 2026</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{color-scheme:light dark;--bg:#f2f2f7;--cell:#fff;--fg:#000;--sec:rgba(60,60,67,.78);--sep:rgba(60,60,67,.18);--fill:rgba(118,118,128,.12);--segon:#fff;--tint:#0062cc;--mat:rgba(249,249,249,.9);--sea:#dbe6ec;--acc:#e4572e;--acc2:#a8321a;--band:#5a6b7d;--green:#34c759}
@@ -150,7 +150,7 @@ const q=new URLSearchParams(location.search);
 let lang=(q.get('lang')||(navigator.language||'').slice(0,2))==='ar'?'ar':'en';
 
 const S={
-en:{title:'Civilian impact map',sub:'Jazan, Najran and Asir · 2026',st1:'live within 10 km of the border',st2:'civilian-impact incidents',st3:'deaths / injuries',
+en:{title:'Southern Saudi Attacks Tracker',sub:'Jazan · Najran · Asir, 2026',st1:'live within 10 km of the border',st2:'civilian-impact incidents',st3:'deaths / injuries',
  tabs:['Incidents','Layers','About'],ranges:['All','Jul-Sep','Oct','Nov-Dec'],hint:'Tap a symbol on the map for details',
  count:n=>`${n} incidents in these dates`,claimsN:n=>`and ${n} unconfirmed claims`,killed:(k,i)=>[k?`${k} killed`:'',i?`${i} injured`:''].filter(Boolean).join(', '),
  nocas:'No casualties reported',nrcas:'Casualties not reported',claim:'Houthi claim, not confirmed',nomap:'not on map',empty:'No incidents in these dates.',
@@ -173,7 +173,7 @@ en:{title:'Civilian impact map',sub:'Jazan, Najran and Asir · 2026',st1:'live w
  langBtn:'ع',langLabel:'العربية',fit:'Show whole area',
  labels:{Asir:'Asir',Najran:'Najran',Jazan:'Jazan',Yemen:'Yemen',Sea:'Red Sea','Jazan city':'Jazan city',Abha:'Abha','Khamis Mushait':'Khamis Mushait','Najran city':'Najran city',Samtah:'Samtah',Sabya:'Sabya',JCPDI:'JCPDI'},
  loc_:'en-US',mon:{month:'short',day:'numeric'}},
-ar:{title:'خريطة الأثر على المدنيين',sub:'جازان ونجران وعسير · 2026',st1:'نسمة ضمن 10 كم من الحدود',st2:'حادثة أثّرت في المدنيين',st3:'وفيات / إصابات',
+ar:{title:'مرصد الهجمات على جنوب المملكة',sub:'جازان · نجران · عسير، 2026',st1:'نسمة ضمن 10 كم من الحدود',st2:'حادثة أثّرت في المدنيين',st3:'وفيات / إصابات',
  tabs:['الحوادث','الطبقات','حول'],ranges:['الكل','يوليو-سبتمبر','أكتوبر','نوفمبر-ديسمبر'],hint:'انقر على رمز في الخريطة لعرض التفاصيل',
  count:n=>`الحوادث في هذه التواريخ: ${n}`,claimsN:n=>`والادعاءات غير المؤكدة: ${n}`,killed:(k,i)=>[k?`الوفيات: ${k}`:'',i?`الإصابات: ${i}`:''].filter(Boolean).join('، '),
  nocas:'لا ضحايا مبلَّغ عنهم',nrcas:'لم يُبلَّغ عن الضحايا',claim:'ادعاء حوثي غير مؤكد',nomap:'غير مثبتة على الخريطة',empty:'لا حوادث في هذه التواريخ.',

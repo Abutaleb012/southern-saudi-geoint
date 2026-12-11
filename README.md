@@ -1,4 +1,6 @@
-# Southern Saudi Arabia: civilian exposure and reported civilian impact, 2026
+# Southern Saudi Attacks Tracker
+
+Houthi missile and drone attacks on Jazan, Najran and Asir, 2026 · مرصد الهجمات على جنوب المملكة
 
 **Live map:** https://abutaleb012.github.io/southern-saudi-geoint/  
 **Arabic version (النسخة العربية):** https://abutaleb012.github.io/southern-saudi-geoint/ar.html  
