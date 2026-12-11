@@ -1,7 +1,8 @@
 # Southern Saudi Arabia: civilian exposure and reported civilian impact, 2026
 
 **Live map:** https://abutaleb012.github.io/southern-saudi-geoint/  
-**Arabic version (النسخة العربية):** https://abutaleb012.github.io/southern-saudi-geoint/ar.html
+**Arabic version (النسخة العربية):** https://abutaleb012.github.io/southern-saudi-geoint/ar.html  
+**Phone map (iPhone and Android):** https://abutaleb012.github.io/southern-saudi-geoint/map.html (Arabic: add `?lang=ar`)
 
 Ali Abutaleb, PhD
 
