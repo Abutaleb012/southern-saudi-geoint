@@ -11,10 +11,20 @@
 <meta name="apple-mobile-web-app-title" content="GEOINT Map">
 <meta name="description" content="Phone map of civilian exposure and reported civilian impact in Jazan, Najran and Asir, 2026. By Ali Abutaleb, PhD.">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://abutaleb012.github.io/southern-saudi-geoint/map.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ali Abutaleb, PhD · GEOINT">
+<meta property="og:title" content="Civilian impact map: Jazan, Najran and Asir, 2026">
+<meta property="og:description" content="Phone map of the Saudi-Yemen border: who lives near it and the 22 civilian-impact incidents reported since July 2026. English and Arabic.">
+<meta property="og:url" content="https://abutaleb012.github.io/southern-saudi-geoint/map.html">
+<meta property="og:image" content="https://abutaleb012.github.io/southern-saudi-geoint/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <title>Civilian impact map · Jazan, Najran, Asir 2026</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:light dark;--bg:#f2f2f7;--cell:#fff;--fg:#000;--sec:rgba(60,60,67,.6);--sep:rgba(60,60,67,.18);--fill:rgba(118,118,128,.12);--segon:#fff;--tint:#007aff;--mat:rgba(249,249,249,.9);--sea:#dbe6ec;--acc:#e4572e;--acc2:#a8321a;--band:#5a6b7d;--green:#34c759}
+:root{color-scheme:light dark;--bg:#f2f2f7;--cell:#fff;--fg:#000;--sec:rgba(60,60,67,.6);--sep:rgba(60,60,67,.18);--fill:rgba(118,118,128,.12);--segon:#fff;--tint:#0062cc;--mat:rgba(249,249,249,.9);--sea:#dbe6ec;--acc:#e4572e;--acc2:#a8321a;--band:#5a6b7d;--green:#34c759}
 @media (prefers-color-scheme:dark){:root{--bg:#000;--cell:#1c1c1e;--fg:#fff;--sec:rgba(235,235,245,.6);--sep:rgba(84,84,88,.55);--fill:rgba(118,118,128,.24);--segon:#636366;--tint:#0a84ff;--mat:rgba(28,28,30,.9);--sea:#0d1820;--acc:#ff7a52;--acc2:#ffb39b;--band:#9fb0c2;--green:#30d158}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--sea);color:var(--fg);
@@ -24,7 +34,7 @@ a{color:var(--tint);text-decoration:none}
 #map{position:fixed;inset:0;background:var(--sea)}
 .leaflet-container{font:inherit;background:var(--sea)}
 .leaflet-top{top:calc(env(safe-area-inset-top) + 64px)}
-.leaflet-control-attribution{background:var(--mat)!important;color:var(--sec)!important;font-size:10px;border-radius:6px 0 0 6px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.leaflet-control-attribution{background:var(--mat)!important;color:var(--sec)!important;font-size:12px;border-radius:6px 0 0 6px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .leaflet-control-attribution a{color:var(--sec)!important}
 .glass{background:var(--mat);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
 
@@ -48,7 +58,7 @@ a{color:var(--tint);text-decoration:none}
 .stats{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:6px;padding:6px 16px 2px}
 .stats div{display:flex;flex-direction:column}
 .stats b{font-size:22px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
-.stats span{font-size:11.5px;color:var(--sec);line-height:1.2}
+.stats span{font-size:12px;color:var(--sec);line-height:1.2}
 .seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;margin:10px 16px 10px;gap:2px}
 .seg button{flex:1;border:0;background:transparent;height:32px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;padding:0 4px}
 .seg button[aria-pressed=true]{background:var(--segon);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
@@ -62,7 +72,7 @@ a{color:var(--tint);text-decoration:none}
 .row{display:flex;gap:12px;align-items:center;min-height:48px;padding:9px 16px;position:relative;width:100%;border:0;background:transparent;text-align:start;cursor:pointer}
 .row+.row::before{content:"";position:absolute;top:0;inset-inline-start:46px;inset-inline-end:0;border-top:.5px solid var(--sep)}
 .grp.plain .row+.row::before{inset-inline-start:16px}
-.row .ic{flex:none;width:18px;display:flex;justify-content:center}
+.row .ic{flex:none;width:20px;display:flex;justify-content:center}
 .row .tx{flex:1;display:flex;flex-direction:column;gap:2px}
 .row .tx b{font-weight:400;font-size:16px}
 .row .tx span{font-size:13px;color:var(--sec)}
@@ -86,6 +96,7 @@ a{color:var(--tint);text-decoration:none}
 /* detail */
 .dh{margin:14px 16px 10px;display:flex;flex-direction:column;gap:6px}
 .back{align-self:flex-start;border:0;background:transparent;color:var(--tint);font-size:17px;padding:6px 0;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:4px}
+[dir=rtl] .lab span{direction:rtl}
 [dir=rtl] .back .chv{transform:scaleX(-1)}
 .dh h2{margin:0;font-size:22px;line-height:1.2;font-weight:700}
 .dh p{margin:0;color:var(--sec);font-size:15px}
@@ -95,13 +106,14 @@ a{color:var(--tint);text-decoration:none}
 .links{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
 .links a{font-size:15px;padding:8px 14px;border-radius:18px;background:var(--fill);min-height:36px}
 .ramp{direction:ltr;display:grid;grid-template-columns:repeat(6,1fr);margin-top:6px}.ramp i{height:12px}
-.ticks{display:grid;grid-template-columns:repeat(6,1fr);font-size:11px;color:var(--sec);direction:ltr}
+.ticks{display:grid;grid-template-columns:repeat(6,1fr);font-size:12px;color:var(--sec);direction:ltr}
 .bandsw{display:inline-block;width:22px;height:14px;border:1px dashed var(--band);flex:none}
 .p{margin:0 16px;font-size:15px;line-height:1.45}
 .p+.p{margin-top:10px}
 
 /* map symbols and labels */
 .sym{background:none;border:0}.sym svg{display:block;overflow:visible;transition:transform .15s}.sym.hl svg{transform:scale(1.6)}
+.lab span{position:absolute;top:0;white-space:nowrap;transform:translateY(-50%)}.lab.r span{left:7px}.lab.l span{right:7px}.lab.c span{left:0;transform:translate(-50%,-50%)}
 .lab{background:none;border:0;color:var(--fg);font-size:12px;font-weight:600;white-space:nowrap;text-shadow:0 0 3px var(--sea),0 0 3px var(--sea),0 0 2px var(--sea)}
 .lab.reg{font-size:15px;font-weight:700;color:var(--sec)}.lab.sea{font-style:italic;font-weight:500;color:#5b7b8c}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -143,12 +155,12 @@ en:{title:'Civilian impact map',sub:'Jazan, Najran and Asir · 2026',st1:'live w
  nocas:'No casualties reported',nrcas:'Casualties not reported',claim:'Houthi claim, not confirmed',nomap:'not on map',empty:'No incidents in these dates.',
  lMap:'Map layers',lDen:'Population density',lBand:'Border distance bands',lInc:'Civilian incidents',lClm:'Unconfirmed Houthi claims',lLab:'Place names',
  lLeg:'Legend',lDenL:'Modeled residents per km², 2026',b1:'0-10 km from the border',b2:'10-25 km from the border',
- sy:['Direct hit, official statement plus independent evidence','Direct hit, official statement only','Debris from an interception','Attack repelled, no impact reported','Unconfirmed Houthi claim','Thick ring: civilian death reported'],
- syNote:'Bigger symbols mean more deaths and injuries. Several events at one place sit around a small dot.',
+ sy:['Civilian-impact incident confirmed by Saudi authorities','Size shows deaths plus injuries: 0, 10, 30','Ring: civilian death reported','Houthi claim not confirmed by Saudi Arabia, not counted','Several events at one place sit around a dot'],
+ syNote:'Incident type and evidence grade are shown on each incident card. Multi-city events are drawn at each place they name, at the smallest size.',
  back:'Incidents',backR:'Map',deaths:'Deaths',inj:'Injuries',nr:'not reported',what:'What happened',dmg:'Damage',by:'Reported by',loc:'Location',src:'Sources',
  multi:n=>`Total across ${n} places`,cBy:'Claimed by',cSa:'Saudi response',cNote:'Shown for context. Not counted as an incident.',
  TY:{hit:'Direct hit',deb:'Debris from an interception',att:'Attack repelled'},GR:{A:'Official plus independent evidence',B:'Official statement only'},
- official:'Official',report:'Report',reuters:'Reuters',
+ official:'Official',report:'Report',reuters:'Reuters',copy:'Copy link to this incident',copied:'Link copied',
  rRes:'Residents 2026',r10:'Within 10 km of the border',r25:'Within 25 km',rInc:'Register incidents',rKI:'Deaths / injuries',rAc:'ACLED remote strikes',rPm:'per million residents',rIr:'Injuries per 100,000',
  rNote:'Modeled residents (WorldPop 2026), not exposure at the time of each event. Boundary: Overture/OSM reference.',
  aH:'About this map',
@@ -166,12 +178,12 @@ ar:{title:'خريطة الأثر على المدنيين',sub:'جازان ونج
  nocas:'لا ضحايا مبلَّغ عنهم',nrcas:'لم يُبلَّغ عن الضحايا',claim:'ادعاء حوثي غير مؤكد',nomap:'غير مثبتة على الخريطة',empty:'لا حوادث في هذه التواريخ.',
  lMap:'طبقات الخريطة',lDen:'الكثافة السكانية',lBand:'نطاقات المسافة من الحدود',lInc:'الحوادث المدنية',lClm:'ادعاءات حوثية غير مؤكدة',lLab:'أسماء الأماكن',
  lLeg:'مفتاح الخريطة',lDenL:'السكان المقدَّرون لكل كم²، 2026',b1:'0-10 كم من الحدود',b2:'10-25 كم من الحدود',
- sy:['إصابة مباشرة، بيان رسمي مع دليل مستقل','إصابة مباشرة، بيان رسمي فقط','حطام ناتج عن الاعتراض','هجوم جرى صدّه دون أثر مبلَّغ عنه','ادعاء حوثي غير مؤكد','حلقة سميكة: وفاة مدنية مبلَّغ عنها'],
- syNote:'يكبر الرمز كلما زادت الوفيات والإصابات. وتتوزع الأحداث المتعددة في الموقع الواحد حول نقطة صغيرة.',
+ sy:['حادثة أثّرت في المدنيين أكدتها السلطات السعودية','الحجم يبيّن مجموع الوفيات والإصابات: 0 و10 و30','حلقة: وفاة مدنية مبلَّغ عنها','ادعاء حوثي لم تؤكده المملكة، ولا يُحتسب','تتوزع الأحداث المتعددة في الموقع الواحد حول نقطة'],
+ syNote:'يظهر نوع الحادثة ودرجة الأدلة في بطاقة كل حادثة. وتُرسم الأحداث متعددة المدن عند كل موقع تذكره، بأصغر حجم.',
  back:'الحوادث',backR:'الخريطة',deaths:'الوفيات',inj:'الإصابات',nr:'غير مبلَّغ عنها',what:'ما حدث',dmg:'الأضرار',by:'الجهة المبلِّغة',loc:'الموقع',src:'المصادر',
  multi:n=>`المجموع في ${n} مواقع`,cBy:'الجهة المدعية',cSa:'الموقف السعودي',cNote:'يُعرض للسياق فقط، ولا يُحتسب ضمن الحوادث.',
  TY:{hit:'إصابة مباشرة',deb:'حطام ناتج عن الاعتراض',att:'هجوم جرى صدّه'},GR:{A:'بيان رسمي مع دليل مستقل',B:'بيان رسمي فقط'},
- official:'رسمي',report:'تقرير',reuters:'رويترز',
+ official:'رسمي',report:'تقرير',reuters:'رويترز',copy:'نسخ رابط هذه الحادثة',copied:'تم نسخ الرابط',
  rRes:'السكان 2026',r10:'ضمن 10 كم من الحدود',r25:'ضمن 25 كم',rInc:'حوادث السجل',rKI:'الوفيات / الإصابات',rAc:'الضربات عن بُعد (ACLED)',rPm:'لكل مليون نسمة',rIr:'الإصابات لكل 100,000',
  rNote:'سكان مقدَّرون بالنموذج (WorldPop 2026)، لا التعرض الفعلي وقت كل حدث. الحدود: مرجع Overture/OSM.',
  aH:'حول هذه الخريطة',
@@ -192,7 +204,7 @@ const tOf=d=>Date.parse(d+'T12:00:00Z');
 const fmtD=d=>new Date(tOf(d)).toLocaleDateString(t().loc_,{...t().mon,timeZone:'UTC'});
 const fmtY=d=>new Date(tOf(d)).toLocaleDateString(t().loc_,{...t().mon,year:'numeric',timeZone:'UTC'});
 const isDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
-const pal=()=>isDark()?{land:'#1d2226',line:'#4a525a',reg:'#cfd5db',acc:'#ff7a52',acc2:'#ffb39b',sa:'#262c31',band:'#9fb0c2'}:{land:'#f4f2ed',line:'#b8b2a6',reg:'#2a2f35',acc:'#e4572e',acc2:'#a8321a',sa:'#e9e8e3',band:'#5a6b7d'};
+const pal=()=>isDark()?{land:'#1d2226',line:'#4a525a',reg:'#cfd5db',acc:'#ff7a52',acc2:'#ffb39b',sa:'#262c31',band:'#9fb0c2',halo:'#1c1c1e'}:{land:'#f4f2ed',line:'#b8b2a6',reg:'#2a2f35',acc:'#e4572e',acc2:'#a8321a',sa:'#e9e8e3',band:'#5a6b7d',halo:'#ffffff'};
 
 const P={};for(const f of D.regions.features)P[f.properties.region]=f.properties;
 const EX={};for(const x of D.exposure)EX[x.region]=x;
@@ -214,14 +226,25 @@ const bands=L.layerGroup([bandPoly,borderLn]).addTo(map);
 const regSt=()=>({color:pal().reg,weight:1.6,fill:true,fillColor:'#000',fillOpacity:0});
 const reg=L.geoJSON(D.regions,{pane:'reg',style:regSt,onEachFeature:(f,l)=>l.on('click',()=>open('reg:'+f.properties.region))}).addTo(map);
 
-const LBL=[[[19.30,42.30],'Asir','reg'],[[18.55,46.00],'Najran','reg'],[[17.40,42.95],'Jazan','reg'],[[16.20,44.10],'Yemen','reg'],[[17.70,41.30],'Sea','sea'],
- [[16.889,42.551],'Jazan city'],[[18.216,42.505],'Abha'],[[18.330,42.740],'Khamis Mushait'],[[17.492,44.132],'Najran city'],[[16.596,42.944],'Samtah'],[[17.149,42.626],'Sabya'],[[17.286,42.383],'JCPDI']];
-const labs=L.layerGroup().addTo(map);
-function drawLabels(){labs.clearLayers();for(const [ll,k,c] of LBL)labs.addLayer(L.marker(ll,{pane:'lab',interactive:false,keyboard:false,icon:L.divIcon({className:'lab '+(c||''),html:esc(t().labels[k]),iconSize:null,iconAnchor:c?[0,8]:[-9,8]})}))}
+const LBL=[[[19.35,42.30],'Asir','reg','c',1],[[18.20,44.80],'Najran','reg','c',1],[[17.62,43.28],'Jazan','reg','c',1],[[16.50,44.05],'Yemen','reg','c',1],[[17.72,41.58],'Sea','sea','c',2],
+ [[17.492,44.132],'Najran city','','r',3],[[18.330,42.740],'Khamis Mushait','','r',3],[[18.216,42.505],'Abha','','l',3],[[16.889,42.551],'Jazan city','','l',3],[[17.149,42.626],'Sabya','','r',4],[[16.596,42.944],'Samtah','','r',4],[[17.286,42.383],'JCPDI','','l',4]];
+const labs=L.layerGroup().addTo(map);let labMk=[];
+function drawLabels(){labs.clearLayers();labMk=LBL.map(([ll,k,c,side,pri])=>{const m=L.marker(ll,{pane:'lab',interactive:false,keyboard:false,icon:L.divIcon({className:'lab '+c+' '+side,html:`<span>${esc(t().labels[k])}</span>`,iconSize:[0,0],iconAnchor:[0,0]})});m.side=side;m.pri=pri;labs.addLayer(m);return m});requestAnimationFrame(declutter)}
+function declutter(){if(!map.hasLayer(labs))return;const placed=[],syms=[],mr=$('map').getBoundingClientRect(),tp=topH(),sb=innerHeight-visH();
+ for(const k in mk)for(const m of mk[k]){const el=m.getElement();if(el){const r=el.firstChild.getBoundingClientRect();if(r.width)syms.push(r)}}
+ const hit=(a,b)=>!(a.right+3<b.left||a.left-3>b.right||a.bottom+2<b.top||a.top-2>b.bottom);
+ const ov=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
+ for(const m of labMk.slice().sort((a,b)=>a.pri-b.pri)){const el=m.getElement();if(!el)continue;el.style.visibility='';let ok=null;
+  for(const sd of m.side==='c'?['c']:[m.side,m.side==='l'?'r':'l']){el.classList.remove('l','r','c');el.classList.add(sd);const r=el.firstChild.getBoundingClientRect();
+   const inside=r.left>=mr.left+2&&r.right<=mr.right-2&&r.top>=tp&&r.bottom<=sb,cover=syms.reduce((a,x)=>a+ov(r,x),0)/Math.max(1,r.width*r.height);
+   if(inside&&!placed.some(p=>hit(r,p))&&(m.pri<=1||cover<(m.pri===3?.35:.2))){ok=r;break}}
+  if(ok)placed.push(ok);else el.style.visibility='hidden'}}
+map.on('moveend',declutter);
 
-const sym=(tp,g,s,fat,p)=>{const sw=fat?3:1.6,W=s+sw*2,fo=g==='A'?.9:g==='B'?.3:0,sc=fat?p.acc2:p.acc,da=g==='C'?' stroke-dasharray="3 2"':'';
- const sh=tp==='deb'?`<polygon points="${W/2},${sw} ${W-sw},${W-sw} ${sw},${W-sw}"`:tp==='att'?`<rect x="${sw+1}" y="${sw+1}" width="${s-2}" height="${s-2}"`:`<circle cx="${W/2}" cy="${W/2}" r="${s/2}"`;
- return `<svg width="${W}" height="${W}" viewBox="0 0 ${W} ${W}" aria-hidden="true">${sh} fill="${p.acc}" fill-opacity="${fo}" stroke="${sc}" stroke-width="${sw}"${da} stroke-linejoin="round"/></svg>`};
+const symW=(s,fat)=>s+2+(fat?6:0);
+const symS=cas=>Math.round(Math.sqrt(100+12*cas));
+const sym=(tp,g,s,fat,p)=>{const c=g==='C',W=symW(s,fat),m=W/2,r=s/2;
+ return `<svg width="${W}" height="${W}" viewBox="0 0 ${W} ${W}" aria-hidden="true">${fat?`<circle cx="${m}" cy="${m}" r="${r+2}" fill="none" stroke="${p.acc2}" stroke-width="2.2"/>`:''}<circle cx="${m}" cy="${m}" r="${c?r-.8:r}" fill="${c?'none':p.acc}" fill-opacity="${c?0:.88}" stroke="${c?p.acc:p.halo}" stroke-width="${c?1.6:1.2}"${c?' stroke-dasharray="3 2"':''}/></svg>`};
 
 const RANGES=[null,[Date.UTC(2026,6,1),Date.UTC(2026,8,30,23)],[Date.UTC(2026,9,1),Date.UTC(2026,9,31,23)],[Date.UTC(2026,10,1),Date.UTC(2026,11,31,23)]];
 let rngI=0,showClm=true,selId=null;
@@ -236,9 +259,10 @@ function drawMarkers(){
  for(const arr of Object.values(grp)){arr.sort((a,b)=>a.e.d<b.e.d?-1:1);const n=arr.length,R=n>1?9+3.5*n:0;
   if(n>1)L.circleMarker(arr[0].ll,{pane:'inc',radius:2.5,color:p.reg,weight:1,fillColor:p.reg,fillOpacity:1,interactive:false}).addTo(hubL);
   arr.forEach((it,i)=>{const e=it.e,a=-Math.PI/2+2*Math.PI*i/n,dx=R*Math.cos(a),dy=R*Math.sin(a);
-   const cas=!it.claim&&!e.mp?(e.k||0)+(e.i||0):0,s=it.claim?13:Math.round(13+2.6*Math.sqrt(cas)),fat=!it.claim&&(e.k||0)>0,W=s+2*(fat?3:1.6),HIT=Math.max(W,30);
+   const cas=!it.claim&&!e.mp?(e.k||0)+(e.i||0):0,s=it.claim?12:symS(cas),fat=!it.claim&&(e.k||0)>0,W=symW(s,fat),HIT=Math.max(W,32);
    const m=L.marker(it.ll,{pane:'inc',keyboard:true,title:fmtD(e.d),icon:L.divIcon({className:'sym'+(e.id===selId?' hl':''),html:`<div style="width:${HIT}px;height:${HIT}px;display:grid;place-items:center">${sym(it.claim?'hit':e.t,it.claim?'C':e.g,s,fat,p)}</div>`,iconSize:[HIT,HIT],iconAnchor:[HIT/2-dx,HIT/2-dy]})});
    m.on('click',()=>open((it.claim?'clm:':'inc:')+e.id));m.addTo(it.claim?clmL:incL);(mk[e.id]||(mk[e.id]=[])).push(m)})}
+ requestAnimationFrame(()=>{if(typeof declutter==='function')declutter()});
 }
 const hl=id=>{for(const k in mk)for(const m of mk[k]){const el=m.getElement();if(el)el.classList.toggle('hl',k===id)}};
 
@@ -249,7 +273,7 @@ const topH=()=>document.querySelector('.top').getBoundingClientRect().bottom;
 function sizeSheet(){sheet.style.height=(innerHeight-topH()-6)+'px'}
 function snaps(){const H=sheet.offsetHeight,peek=head.offsetHeight+28;return [Math.max(0,H-peek),Math.max(0,H-Math.round(innerHeight*.48)),0]}
 function setY(y,anim){curY=y;sheet.classList.toggle('drag',!anim);sheet.style.transform=`translateY(${y}px)`}
-function snapTo(i,anim=true){det=i;setY(snaps()[i],anim);body.classList.toggle('scroll',i===2);if(i<2)body.scrollTop=0}
+function snapTo(i,anim=true){det=i;setY(snaps()[i],anim);body.classList.toggle('scroll',i===2);if(i<2)body.scrollTop=0;setTimeout(()=>{if(typeof declutter==='function')declutter()},420)}
 const visH=()=>sheet.offsetHeight-curY;
 let drag=null;
 function dStart(y,fromBody){drag={y0:y,last:y,t:performance.now(),v:0,base:curY,fromBody,moved:false}}
@@ -286,14 +310,14 @@ function listView(){
  const p=pal(),nI=rows.filter(r=>!r.c).length,nC=rows.length-nI;
  return `<div class="seg" id="rng">${t().ranges.map((l,i)=>`<button type="button" aria-pressed="${i===rngI}" data-r="${i}">${esc(l)}</button>`).join('')}</div>
  <div class="cnt">${esc(t().count(nI))}${nC?' · '+esc(t().claimsN(nC)):''}</div>
- <div class="grp">${rows.map(({e,c})=>{const has=!!mk[e.id];return `<button type="button" class="row" data-o="${c?'clm':'inc'}:${esc(e.id)}"><span class="ic">${sym(c?'hit':e.t,c?'C':e.g,11,!c&&(e.k||0)>0,p)}</span><span class="tx"><b>${esc(fmtD(e.d))} · ${esc(c?F(e,'tg'):F(e,'pl'))}</b><span>${esc(c?t().claim:casTxt(e))}${has?'':' · '+esc(t().nomap)}</span></span><span class="chev" aria-hidden="true">›</span></button>`}).join('')||`<div class="kv"><b>${esc(t().empty)}</b></div>`}</div>`}
+ <div class="grp">${rows.map(({e,c})=>{const has=!!mk[e.id];return `<button type="button" class="row" data-o="${c?'clm':'inc'}:${esc(e.id)}"><span class="ic">${sym('hit',c?'C':'B',10,!c&&(e.k||0)>0,p)}</span><span class="tx"><b>${esc(fmtD(e.d))} · ${esc(c?F(e,'tg'):F(e,'pl'))}</b><span>${esc(c?t().claim:casTxt(e))}${has?'':' · '+esc(t().nomap)}</span></span><span class="chev" aria-hidden="true">›</span></button>`}).join('')||`<div class="kv"><b>${esc(t().empty)}</b></div>`}</div>`}
 function layersView(){const p=pal(),sw=(id,on,l)=>`<label class="row" style="cursor:default"><span class="tx"><b>${esc(l)}</b></span><input type="checkbox" class="sw" id="${id}" ${on?'checked':''}></label>`;
  return `<div class="sh">${esc(t().lMap)}</div><div class="grp plain">${sw('cDen',map.hasLayer(den),t().lDen)}${sw('cBand',map.hasLayer(bands),t().lBand)}${sw('cInc',map.hasLayer(incL),t().lInc)}${sw('cClm',showClm,t().lClm)}${sw('cLab',map.hasLayer(labs),t().lLab)}</div>
  <div class="sh">${esc(t().lLeg)}</div><div class="grp plain">
- <div class="kv" style="display:block"><div style="font-size:15px">${esc(t().lDenL)}</div><div class="ramp">${['#ffffcc','#c7e9b4','#7fcdbb','#41b6c4','#2c7fb8','#253494'].map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="ticks"><span>&gt;0</span><span>10</span><span>50</span><span>250</span><span>1,000</span><span>2,500+</span></div></div>
+ <div class="kv" style="display:block"><div style="font-size:15px">${esc(t().lDenL)}</div><div class="ramp">${['#b0dfb2','#7fcdbb','#41b6c4','#1d91c0','#225ea8','#081d58'].map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="ticks"><span>&gt;0</span><span>10</span><span>50</span><span>250</span><span>1,000</span><span>2,500+</span></div></div>
  <div class="kv"><span class="bandsw" style="width:22px;background:color-mix(in srgb,var(--band) 35%,transparent)"></span><b>${esc(t().b1)}</b></div>
  <div class="kv"><span class="bandsw" style="width:22px;background:color-mix(in srgb,var(--band) 14%,transparent)"></span><b>${esc(t().b2)}</b></div>
- ${[['hit','A',false],['hit','B',false],['deb','B',false],['att','B',false],['hit','C',false],['hit','B',true]].map(([a,g,f],i)=>`<div class="kv" style="align-items:center"><span style="width:22px;display:flex;justify-content:center">${sym(a,g,12,f,p)}</span><b>${esc(t().sy[i])}</b></div>`).join('')}
+ ${[sym('hit','B',symS(0),false,p),`<span style="display:inline-flex;gap:3px;align-items:center">${[0,10,30].map(c=>sym('hit','B',symS(c),false,p)).join('')}</span>`,sym('hit','B',symS(2),true,p),sym('hit','C',12,false,p),`<svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="2.5" fill="${p.reg}"/></svg>`].map((g,i)=>`<div class="kv" style="align-items:center"><span style="width:auto;min-width:22px;display:flex;justify-content:center">${g}</span><b>${esc(t().sy[i])}</b></div>`).join('')}
  </div><div class="sf">${esc(t().syNote)}</div>`}
 function aboutView(){return `<div class="sh">${esc(t().aH)}</div>${t().aP.map(x=>`<p class="p">${esc(x)}</p>`).join('')}
  <div class="links"><a href="${t().aFullHref}">${esc(t().aFull)}</a><a href="${t().aArHref}">${esc(t().aAr)}</a></div>
@@ -307,7 +331,7 @@ function incView(id){const e=D.inc.find(x=>x.id===id);if(!e)return listView();
  const srcs=[lk(e.u,/^No Saudi/.test(e.au||'')?t().report:t().official),lk(e.ru,t().reuters),lk(e.iu,'ISW'),lk(e.ou,(e.on||'').split(/[;:.(]/)[0].trim().slice(0,22)||t().report)].filter(Boolean);
  return `<div class="dh">${backBtn()}<h2>${esc(F(e,'pl'))}</h2><p>${esc(fmtY(e.d))}</p><div class="chips"><span class="chip a">${esc(t().TY[e.t])}</span><span class="chip">${esc(t().GR[e.g])}</span></div></div>
  <div class="grp">${kv(t().deaths,e.k==null?esc(t().nr):esc(e.k))}${kv(t().inj,e.i==null?esc(t().nr):esc(e.i))}${kv(t().what,esc(F(e,'det')))}${kv(t().dmg,esc(F(e,'dm')))}${kv(t().by,esc(F(e,'au')))}${kv(t().loc,where)}</div>
- ${srcs.length?`<div class="sh">${esc(t().src)}</div><div class="links">${srcs.join('')}</div>`:''}`}
+ ${srcs.length?`<div class="sh">${esc(t().src)}</div><div class="links">${srcs.join('')}</div>`:''}<div class="links"><a href="#${esc(e.id)}" data-copy="${esc(e.id)}">${esc(t().copy)}</a></div>`}
 function clmView(id){const c=(D.claims||[]).find(x=>x.id===id);if(!c)return listView();
  return `<div class="dh">${backBtn()}<h2>${esc(F(c,'tg'))}</h2><p>${esc(fmtY(c.d))}</p><div class="chips"><span class="chip">${esc(t().claim)}</span></div></div>
  <div class="grp">${kv(t().cBy,esc(F(c,'by')))}${kv(t().cSa,esc(F(c,'sr')))}${kv(t().loc,esc(F(c,'pr')))}</div><div class="sf">${esc(t().cNote)}</div>
@@ -320,9 +344,10 @@ function render(){renderHead();
  body.innerHTML=view==='tab'?[listView,layersView,aboutView][tab]():view.startsWith('inc:')?incView(view.slice(4)):view.startsWith('clm:')?clmView(view.slice(4)):regView(view.slice(4));
 }
 body.addEventListener('click',e=>{
+ const cp=e.target.closest('[data-copy]');if(cp){e.preventDefault();const u=new URL(location.href);u.hash=cp.dataset.copy;(navigator.share&&matchMedia('(pointer:coarse)').matches?navigator.share({url:u.href}).catch(()=>{}):navigator.clipboard.writeText(u.href).then(()=>{cp.textContent=t().copied})).catch?.(()=>{});return}
  const r=e.target.closest('[data-r]');if(r){rngI=+r.dataset.r;drawMarkers();render();return}
  const o=e.target.closest('[data-o]');if(o){open(o.dataset.o,true);return}
- if(e.target.closest('#back')){view='tab';selId=null;hl(null);render();return}});
+ if(e.target.closest('#back')){view='tab';selId=null;hl(null);render();if(history.replaceState){const u=new URL(location.href);u.hash='';history.replaceState(null,'',u)}return}});
 body.addEventListener('change',e=>{const id=e.target.id,on=e.target.checked;
  if(id==='cDen')on?den.addTo(map):den.remove();if(id==='cBand')on?bands.addTo(map):bands.remove();
  if(id==='cInc')on?incL.addTo(map):incL.remove();if(id==='cClm'){showClm=on;drawMarkers()}if(id==='cLab')on?labs.addTo(map):labs.remove()});
@@ -331,7 +356,7 @@ function focusOn(lls){const vis=Math.max(visH(),snaps().length?sheet.offsetHeigh
  const pad={paddingTopLeft:[40,tp+30],paddingBottomRight:[40,vis+30]};
  if(lls.length===1){const z=Math.max(map.getZoom(),9),yc=(tp+innerHeight-vis)/2,pt=map.project(lls[0],z).add([0,innerHeight/2-yc]);map.flyTo(map.unproject(pt,z),z,{duration:.6})}
  else map.flyToBounds(L.latLngBounds(lls),{...pad,duration:.6,maxZoom:9})}
-function open(v,fromList){view=v;tab=v.startsWith('reg:')?tab:0;
+function open(v,fromList){view=v;if(history.replaceState){const u=new URL(location.href);u.hash=(v.startsWith('inc:')||v.startsWith('clm:'))?v.slice(4):'';history.replaceState(null,'',u)}tab=v.startsWith('reg:')?tab:0;
  if(det===0)snapTo(1);
  if(v.startsWith('inc:')||v.startsWith('clm:')){const id=v.slice(4);selId=id;hl(id);const ms=mk[id];if(ms&&ms.length)focusOn(ms.map(m=>m.getLatLng()))}
  else{selId=null;hl(null)}
@@ -339,14 +364,15 @@ function open(v,fromList){view=v;tab=v.startsWith('reg:')?tab:0;
 
 $('bLang').onclick=()=>{lang=lang==='ar'?'en':'ar';applyLang();const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)};
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=t().title;drawLabels();drawMarkers();render();requestAnimationFrame(()=>snapTo(det,false))}
-function fitAll(anim){const s=snaps(),vis=sheet.offsetHeight-s[det===2?1:det];map.fitBounds(reg.getBounds(),{paddingTopLeft:[16,topH()+10],paddingBottomRight:[16,vis+10],animate:anim})}
+const VIEW=L.latLngBounds([[16.25,41.40],[19.65,44.95]]);
+function fitAll(anim){const s=snaps(),vis=sheet.offsetHeight-s[det===2?1:det];map.fitBounds(VIEW,{paddingTopLeft:[16,topH()+10],paddingBottomRight:[16,vis+10],animate:anim})}
 $('bFit').onclick=()=>fitAll(true);
 const restyle=()=>{ctx.setStyle(ctxSt);reg.setStyle(regSt);bandPoly.setStyle(bandSt);borderLn.setStyle({color:pal().band,weight:2});drawMarkers();render()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',restyle);
 addEventListener('resize',()=>{sizeSheet();snapTo(det,false);map.invalidateSize()});
 
 sizeSheet();applyLang();snapTo(1,false);
-map.fitBounds(reg.getBounds());requestAnimationFrame(()=>fitAll(false));
+map.fitBounds(VIEW);requestAnimationFrame(()=>{fitAll(false);const id=decodeURIComponent(location.hash.slice(1));if(/^SSG26-\d+$/.test(id))setTimeout(()=>open('inc:'+id),350);else if(/^CLM26-\d+$/.test(id))setTimeout(()=>open('clm:'+id),350)});
 }
 </script>
 </body>
